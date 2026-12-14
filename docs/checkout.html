@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Stationery Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --accent: #ffde59; --dark: #1a1a1a; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background: #f8f9fa; color: #2d3436; }
+        .header {
+            background: black; padding: 0 5%; height: 80px;
+            display: flex; justify-content: space-between; align-items: center;
+            position: sticky; top: 0; z-index: 1000;
+        }
+        .header .logo { color: white; font-size: 26px; font-family: "Times New Roman", Times, serif; font-weight: bold; }
+        .header .logo span { color: var(--accent); }
+        .checkout-container {
+            max-width: 1100px; margin: 40px auto; padding: 0 20px;
+            display: grid; grid-template-columns: 1fr 400px; gap: 30px;
+        }
+        .card { background: white; border-radius: 20px; padding: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        h2 { font-family: "Times New Roman", Times, serif; margin-bottom: 20px; border-bottom: 2px solid var(--accent); display: inline-block; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; color: #636e72; }
+        input { width: 100%; padding: 12px; border: 2px solid #f1f2f6; border-radius: 10px; font-size: 14px; outline: none; }
+        input[readonly] { background-color: #f1f2f6; color: #7f8c8d; cursor: not-allowed; border-color: #e2e8f0; }
+        .place-order-btn {
+            background: black; color: white; width: 100%; padding: 18px; border: none;
+            border-radius: 12px; font-weight: 600; cursor: pointer; transition: 0.3s; margin-top: 15px;
+        }
+        .place-order-btn:hover { background: var(--accent); color: black; }
+        .order-item { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #eee; font-size: 14px; }
+        .total-row { margin-top: 15px; font-size: 22px; font-weight: 700; font-family: "Times New Roman", serif; display: flex; justify-content: space-between; }
+        @media(max-width: 768px) { .checkout-container { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <nav class="header">
+        <div class="logo">🖋️ <span>Stationery</span>Store</div>
+    </nav>
+
+    <div class="checkout-container">
+        <div class="card">
+            <h2>Shipping & Payment</h2>
+            <form id="checkoutForm">
+                <div class="form-group">
+                    <label>Customer Name</label>
+                    <input type="text" id="custName" readonly>
+                </div>
+                <div class="form-group">
+                    <label>Mobile Number</label>
+                    <input type="text" id="custPhone" readonly>
+                </div>
+                <div class="form-group">
+                    <label>Delivery Address</label>
+                    <input type="text" id="address" required placeholder="Street, City, Pincode">
+                </div>
+                <div class="form-group">
+                    <label>Payment Method</label>
+                    <input type="text" value="Cash on Delivery" readonly>
+                </div>
+                <button type="submit" class="place-order-btn" id="placeBtn">Place Order ₹0.00</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h2>Summary</h2>
+            <div id="summaryItems"></div>
+            <div class="total-row">
+                <span>Total</span>
+                <span id="totalDisplay">₹0.00</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        const user = Store.requireAuth();
+        const cart = Store.getUserCart();
+        if (user && cart.length === 0) {
+            alert('Your cart is empty.');
+            window.location.href = 'shop.html';
+        }
+        if (user && cart.length > 0) {
+            document.getElementById('custName').value = user.username;
+            document.getElementById('custPhone').value = user.phone;
+            let totalAmount = 0;
+            document.getElementById('summaryItems').innerHTML = cart.map(item => {
+                totalAmount += item.total;
+                return `<div class="order-item"><span>${Store.escapeHtml(item.name)} (x${item.quantity})</span><span>₹${Number(item.total).toFixed(2)}</span></div>`;
+            }).join('');
+            document.getElementById('totalDisplay').textContent = `₹${totalAmount.toFixed(2)}`;
+            document.getElementById('placeBtn').textContent = `Place Order ₹${totalAmount.toFixed(2)}`;
+        }
+        document.getElementById('checkoutForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const address = document.getElementById('address').value.trim();
+            if (Store.placeOrder(address)) {
+                alert('Order placed successfully!');
+                window.location.href = 'orders.html';
+            }
+        });
+    </script>
+</body>
+</html>
