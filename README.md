@@ -6,6 +6,7 @@ An E-Commerce & Inventory Management Web Application for a Stationery Store buil
 
 ## Project Structure
 
+```text
 StationeryProject/
 ├── index.php                  # Root portal entry (Customer Store)
 ├── UserModule/                # Full PHP Customer Storefront
@@ -21,7 +22,7 @@ StationeryProject/
 │   ├── userProfile.php
 │   ├── userSettings.php
 │   └── contactUs.php
-├── AdminModule/               # Full PHP Admin Back-Office 
+├── AdminModule/               # Full PHP Admin Back-Office (Direct URL access)
 │   ├── adminLogin.php
 │   ├── adminDashboard.php
 │   ├── addStock.php
@@ -29,16 +30,17 @@ StationeryProject/
 │   ├── updateStock.php
 │   ├── orderHistory.php
 │   ├── paymentHistory.php
-│   ├── Report.php            
+│   ├── Report.php             # Chart.js analytics dashboard
 │   ├── salesreport.php
 │   ├── stockreport.php
 │   ├── topproducts.php
 │   └── paymentreport.php
 ├── database/
 │   └── sationarydb.sql        # MySQL database schema & seed products
-└── docs/                      # Static HTML/CSS/JS site for GitHub Page
+└── docs/                     
+```
 
-
+---
 
 ## Running Locally (XAMPP - Full PHP + MySQL Version)
 
@@ -50,4 +52,4 @@ StationeryProject/
    - **Customer Store**: `http://localhost/StationeryProject/`
    - **Admin Panel**: `http://localhost/StationeryProject/AdminModule/adminLogin.php`
 
-
+---
