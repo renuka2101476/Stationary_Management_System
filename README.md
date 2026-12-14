@@ -2,13 +2,10 @@
 
 An E-Commerce & Inventory Management Web Application for a Stationery Store built with **PHP**, **MySQL**, **HTML5/CSS3**, and **JavaScript**.
 
-It also includes a **static HTML/JS interactive demo** inside the `/docs` folder so the Customer Store works live directly on **GitHub Pages** (powered by `localStorage` for cart, orders, stock, and user sessions).
-
 ---
 
 ## Project Structure
 
-```text
 StationeryProject/
 ├── index.php                  # Root portal entry (Customer Store)
 ├── UserModule/                # Full PHP Customer Storefront
@@ -24,7 +21,7 @@ StationeryProject/
 │   ├── userProfile.php
 │   ├── userSettings.php
 │   └── contactUs.php
-├── AdminModule/               # Full PHP Admin Back-Office (Direct URL access)
+├── AdminModule/               # Full PHP Admin Back-Office 
 │   ├── adminLogin.php
 │   ├── adminDashboard.php
 │   ├── addStock.php
@@ -32,17 +29,16 @@ StationeryProject/
 │   ├── updateStock.php
 │   ├── orderHistory.php
 │   ├── paymentHistory.php
-│   ├── Report.php             # Chart.js analytics dashboard
+│   ├── Report.php            
 │   ├── salesreport.php
 │   ├── stockreport.php
 │   ├── topproducts.php
 │   └── paymentreport.php
 ├── database/
 │   └── sationarydb.sql        # MySQL database schema & seed products
-└── docs/                      # Static HTML/CSS/JS site for GitHub Pages
-```
+└── docs/                      # Static HTML/CSS/JS site for GitHub Page
 
----
+
 
 ## Running Locally (XAMPP - Full PHP + MySQL Version)
 
@@ -54,13 +50,4 @@ StationeryProject/
    - **Customer Store**: `http://localhost/StationeryProject/`
    - **Admin Panel**: `http://localhost/StationeryProject/AdminModule/adminLogin.php`
 
----
 
-## Hosting the Working Demo on GitHub Pages
-
-1. Push this repository to GitHub.
-2. In your GitHub repository, open **Settings → Pages**.
-3. Under **Build and deployment**:
-   - **Source**: `Deploy from a branch`
-   - **Branch**: `main` (or `master`) and folder **`/docs`**
-4. Click **Save** — GitHub Pages will publish the working Customer Store at `https://<your-username>.github.io/<repo-name>/`.
